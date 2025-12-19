@@ -1,13 +1,7 @@
 #include <LedControl.h>
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
+#include <LiquidCrystal_I2C.h>
 
-// Configurações do display do score
-#define SCREEN_WIDTH 128 
-#define SCREEN_HEIGHT 64 
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
-
+LiquidCrystal_I2C lcd(0x27, 16, 2);
 int score = 0;
 
 // 4 matrizes em cascata
@@ -43,13 +37,9 @@ const byte pecas[7][4][4] = {
 };
 
 void setup() {
-    // ligar o display score
-  if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { 
-    for(;;); // Trava se o display não for encontrado
-  }
-  display.clearDisplay();
-  display.setTextColor(WHITE);
-  atualizarOLED();
+  lcd.init();
+  lcd.backlight(); 
+  atualizarLCD();
 
   for(int i=0; i<4; i++) {
     lc.shutdown(i, false); 
@@ -60,18 +50,6 @@ void setup() {
   pinMode(buzzer, OUTPUT);
   randomSeed(analogRead(A5));
   resetGame();
-}
-
-//layout display score
-void atualizarOLED() {
-  display.clearDisplay();
-  display.setTextSize(2);      // Fonte tamanho 2
-  display.setCursor(10, 10);
-  display.print("SCORE:");
-  display.setCursor(10, 35);
-  display.setTextSize(3);      // Pontuação em destaque
-  display.print(score);
-  display.display();
 }
 
 void loop() {
@@ -90,6 +68,15 @@ void loop() {
 
   handleJoystick();
   render();
+}
+
+void atualizarLCD() {
+  lcd.clear();
+  lcd.setCursor(0, 0);      // Coluna 0, Linha 0
+  lcd.print("TETRIS GAME");
+  lcd.setCursor(0, 1);      // Coluna 0, Linha 1
+  lcd.print("SCORE: ");
+  lcd.print(score);
 }
 
 bool spawnPiece() {
@@ -141,7 +128,7 @@ void clearFullLines() {
   for (int r = 31; r >= 0; r--) {
     if (board[r] == B11111111) {
       tone(buzzer, 1000, 50);
-      score += 10; // Adiciona 10 pontos por linha
+      score += 10; 
       marcouPonto = true;
       
       for (int y = r; y > 0; y--) board[y] = board[y - 1];
@@ -150,7 +137,7 @@ void clearFullLines() {
     }
   }
   if(marcouPonto) {
-    atualizarOLED(); // Atualiza a tela se pontuou
+    atualizarLCD(); // Atualiza a tela se pontuou
   }
 }
 
@@ -186,7 +173,7 @@ void handleJoystick() {
       curColOffset++; lastMoveTime = now;
     }
     if (yVal < 300 && canMoveDown()) {
-      curRowOffset++; lastMoveTime = now;
+      curRowOffset++; lastMoveTime = now;   
     }
   }
 }
@@ -215,6 +202,6 @@ void render() {
 void resetGame() {
   for (int i = 0; i < 32; i++) board[i] = 0;
   score = 0;
-  atualizarOLED();
+  atualizarLCD();
   spawnPiece();
 }
