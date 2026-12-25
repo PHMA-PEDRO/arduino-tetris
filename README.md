@@ -1,73 +1,46 @@
-<<<<<<< HEAD
-# 🕹️ Tetris com Arduino, Matriz de LED e OLED
+# Tetris com Arduino
 
-Este é um projeto criado na disciplina de introdução a computação no CIn pelos alunos Ivan Júnior Santana do Nascimento, Pedro Henrique de melo Albuquerque, Christian Daniel Ferreira Sobrinho, Ubiratan Silva e Gustavo Franco seu principal obejetivo sendo de ser um console portátil de Tetris desenvolvido com Arduino. O jogo utiliza uma matriz de LED 8x32 para a jogabilidade e um display OLED para exibir a pontuação em tempo real.
+Console portátil de Tetris com Arduino. O jogo roda em uma matriz de LED 8x32, é controlado por joystick e mostra a pontuação em um display LCD 16x2.
 
-## Funcionalidades
-- **Matriz 8x32:** Visualização clara das peças em cascata.
-- **Score no OLED:** Contador de pontos integrado via I2C.
-- **Efeitos Sonoros:** Buzzer para feedbacks de movimento e linhas completas.
-- **Controle Preciso:** Joystick analógico para movimentação e rotação.
-
-## 🛠️ Hardware Necessário
-- 1x Arduino (Uno ou Nano)
-- 1x Módulo Matriz de LED 4-em-1 (MAX7219)
-- 1x Display OLED 0.96" I2C (SSD1306)
-- 1x Módulo Joystick Analógico
-- 1x Buzzer Ativo/Passivo
-- Protoboard e Jumpers
-
-## 📐 Pinagem
-| Componente | Pino Arduino |
-|------------|--------------|
-| Matriz DIN | 12           |
-| Matriz CS  | 10           |
-| Matriz CLK | 11           |
-| OLED SDA   | A4           |
-| OLED SCL   | A5           |
-| Joystick X | A0           |
-| Joystick Y | A1           |
-| Joy Button | 2            |
-| Buzzer     | 3            |
-
-## 📦 Bibliotecas Utilizadas
-- [LedControl](https://github.com/wayoda/LedControl)
-- [Adafruit SSD1306](https://github.com/adafruit/Adafruit_SSD1306)
-- [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library)
-=======
-# 🕹️ Tetris com Arduino, Matriz de LED e OLED
-
-Este é um projeto criado na disciplina de introdução a computação no CIn pelos alunos Ivan Júnior Santana do Nascimento, Pedro Henrique de melo Albuquerque, Christian Daniel Ferreira Sobrinho, Ubiratan Silva e Gustavo Franco seu principal obejetivo sendo de ser um console portátil de Tetris desenvolvido com Arduino. O jogo utiliza uma matriz de LED 8x32 para a jogabilidade e um display OLED para exibir a pontuação em tempo real.
+Projeto em equipe da disciplina de Introdução à Computação, no CIn-UFPE.
 
 ## Funcionalidades
-- **Matriz 8x32:** Visualização clara das peças em cascata.
-- **Score no OLED:** Contador de pontos integrado via I2C.
-- **Efeitos Sonoros:** Buzzer para feedbacks de movimento e linhas completas.
-- **Controle Preciso:** Joystick analógico para movimentação e rotação.
 
-## 🛠️ Hardware Necessário
-- 1x Arduino (Uno ou Nano)
-- 1x Módulo Matriz de LED 4-em-1 (MAX7219)
-- 1x Display OLED 0.96" I2C (SSD1306)
-- 1x Módulo Joystick Analógico
-- 1x Buzzer Ativo/Passivo
-- Protoboard e Jumpers
+- **Matriz 8x32:** quatro módulos 8x8 em cascata formam a tela do jogo
+- **7 tipos de peça**, em ordem aleatória
+- **Joystick:** move para os lados, acelera a queda e gira a peça ao apertar o botão
+- **Pontuação no LCD:** 10 pontos por linha completa
+- **Sons no buzzer** quando a peça encaixa e quando uma linha é completada
 
-## 📐 Pinagem
-| Componente | Pino Arduino |
-|------------|--------------|
-| Matriz DIN | 12           |
-| Matriz CS  | 10           |
-| Matriz CLK | 11           |
-| OLED SDA   | A4           |
-| OLED SCL   | A5           |
-| Joystick X | A0           |
-| Joystick Y | A1           |
-| Joy Button | 2            |
-| Buzzer     | 3            |
+## Peças necessárias
 
-## 📦 Bibliotecas Utilizadas
-- [LedControl](https://github.com/wayoda/LedControl)
-- [Adafruit SSD1306](https://github.com/adafruit/Adafruit_SSD1306)
-- [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library)
->>>>>>> eecf3868e0e1510a1b1ecb8b404df5db63e9929b
+- 1 Arduino Uno ou Nano
+- 1 módulo de matriz de LED 4 em 1 (MAX7219)
+- 1 display LCD 16x2 com módulo I2C (endereço `0x27`)
+- 1 módulo joystick analógico
+- 1 buzzer
+- Protoboard e jumpers
+
+## Ligações
+
+| Componente | Pino do Arduino |
+|---|---|
+| Matriz DIN | 12 |
+| Matriz CLK | 11 |
+| Matriz CS | 10 |
+| LCD SDA | A4 |
+| LCD SCL | A5 |
+| Joystick X | A0 |
+| Joystick Y | A1 |
+| Botão do joystick | 2 |
+| Buzzer | 3 |
+
+## Como usar
+
+1. Na Arduino IDE, instale as bibliotecas [LedControl](https://github.com/wayoda/LedControl) e LiquidCrystal_I2C.
+2. Monte o circuito conforme a tabela acima.
+3. Abra o arquivo `main.ino`, escolha a placa e a porta e clique em **Carregar**.
+
+## Equipe
+
+Christian Daniel Ferreira Sobrinho, Gustavo Franco, Ivan Júnior Santana do Nascimento, Pedro Henrique de Melo Albuquerque e Ubiratan Silva.
